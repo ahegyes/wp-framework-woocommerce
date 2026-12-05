@@ -69,36 +69,7 @@ return ( require __DIR__ . '/vendor/ahegyes/wordpress-configs/php/php-scoper/sco
 
 `Logging/` extends core's logging and `EditScreen/` settings' object forms, while `ProductData/` and `Setting/` are WooCommerce screens built on settings' `Forms`. A `SettingsTab` adds a WooCommerce settings tab, and a `SettingsSection`, constructed in a `woocommerce_settings_sections_registration` callback, adds a section to an existing one. An `OrderMetaBox` hosts an object form on the order edit screens and stores through `OrderMetaStore`, and `ProductMeta::get_value()` reads a product field's stored value, or a fallback only where the meta is absent.
 
-The plugin's main file requires `load.php` from bootstrap's prefixed copy, then its autoloader once the floor check passes:
-
-```php
-use Acme\PersonaWooCommerce\Scoped\DeepWebSolutions\Framework\Bootstrap\Requirements;
-
-defined( 'ABSPATH' ) || exit;
-
-/**
- * The path of the plugin's main file.
- *
- * @api
- *
- * @since   1.0.0
- * @version 1.0.0
- */
-define( 'ACME_PW_FILE', __FILE__ );
-
-$acme_pw_bootstrap = __DIR__ . '/vendor-prefixed/ahegyes/wp-framework-bootstrap/load.php';
-if ( ! is_readable( $acme_pw_bootstrap ) ) { // The floor gate lives in the bootstrap package, so nothing built may load without it.
-	return;
-}
-
-require_once $acme_pw_bootstrap;
-if ( ! Requirements::check_floors( __FILE__ ) ) {
-	return;
-}
-
-require_once __DIR__ . '/vendor/autoload.php';
-require_once __DIR__ . '/functions.php';
-```
+The plugin's main file defines its file constant and loads bootstrap's prefixed copy as bootstrap's README shows, then requires its autoloader and `functions.php` once the floor check passes.
 
 The helpers need no kernel. On `plugins_loaded` at priority 15, after WooCommerce has loaded, the plugin builds its `PluginIdentity`, checks WooCommerce against the floor its entry file declares, registers a product data tab and adds a settings tab in WooCommerce's filter, where `WC_Settings_Page` exists:
 
