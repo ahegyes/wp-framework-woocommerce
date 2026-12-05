@@ -21,17 +21,15 @@ final class MetaTypes {
 	 * @since   2.0.0
 	 * @version 2.0.0
 	 *
-	 * @var     array<string, array{meta_type?: string, meta_tables: list<non-empty-string>, cache_groups: list<non-empty-string>}>
+	 * @var     array<string, array{meta_type?: string, meta_tables: list<non-empty-string>}>
 	 */
 	public const array DEFINITIONS = array(
 		'order'      => array(
-			'meta_type'    => 'post',
-			'meta_tables'  => array( 'wc_orders_meta' ),
-			'cache_groups' => array( 'orders', 'order_objects', 'orders_data', 'orders_meta' ),
+			'meta_type'   => 'post',
+			'meta_tables' => array( 'wc_orders_meta' ),
 		),
 		'order_item' => array(
-			'meta_tables'  => array( 'woocommerce_order_itemmeta' ),
-			'cache_groups' => array( 'order-items', 'order_item_meta' ),
+			'meta_tables' => array( 'woocommerce_order_itemmeta' ),
 		),
 	);
 
