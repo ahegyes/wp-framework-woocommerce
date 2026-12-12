@@ -54,6 +54,7 @@ final class WooCommerceRequirement {
 					if ( is_wp_error( $requirements ) ) {
 						Requirements::print_admin_notice( $requirements );
 					}
+
 					return;
 				}
 

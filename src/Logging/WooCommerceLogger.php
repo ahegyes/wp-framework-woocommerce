@@ -79,6 +79,7 @@ final class WooCommerceLogger extends AbstractLogger {
 			} catch ( \Throwable ) {
 				$json = false;
 			}
+
 			if ( false === $json ) {
 				$encoded[ $key ] = \get_debug_type( $value );
 			}
