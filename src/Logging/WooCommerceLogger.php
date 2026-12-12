@@ -17,20 +17,6 @@ use Psr\Log\LogLevel as PsrLogLevel;
  * @version 2.0.0
  */
 final class WooCommerceLogger extends AbstractLogger {
-	// region FIELDS AND CONSTANTS
-
-	/**
-	 * The severity of the lowest level logged, or null for the WP_DEBUG default.
-	 *
-	 * @since   2.0.0
-	 * @version 2.0.0
-	 *
-	 * @var     int|null
-	 */
-	protected ?int $threshold = null;
-
-	// endregion
-
 	// region MAGIC METHODS
 
 	/**
@@ -50,9 +36,7 @@ final class WooCommerceLogger extends AbstractLogger {
 		?string $threshold = null,
 		protected ?\WC_Logger_Interface $logger = null
 	) {
-		if ( ! \is_null( $threshold ) ) {
-			$this->threshold = self::get_severity( $threshold );
-		}
+		parent::__construct( $threshold );
 	}
 
 	// endregion
@@ -78,7 +62,7 @@ final class WooCommerceLogger extends AbstractLogger {
 	#[\Override]
 	public function log( mixed $level, string|\Stringable $message, array $context = array() ): void {
 		$severity = self::get_severity( $level );
-		if ( $severity < ( $this->threshold ?? self::get_default_threshold() ) ) {
+		if ( $severity < $this->get_threshold() ) {
 			return;
 		}
 
