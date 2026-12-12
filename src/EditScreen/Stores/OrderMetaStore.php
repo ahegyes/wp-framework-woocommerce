@@ -27,13 +27,15 @@ final class OrderMetaStore implements ObjectStoreInterface {
 	 */
 	#[\Override]
 	public function get_values( int $object_id, array $keys ): array {
-		$order  = wc_get_order( $object_id );
+		$order = wc_get_order( $object_id );
+		if ( ! $order instanceof \WC_Abstract_Order ) {
+			return array();
+		}
+
 		$values = array();
-		if ( $order instanceof \WC_Abstract_Order ) {
-			foreach ( $keys as $key ) {
-				if ( $order->meta_exists( $key ) ) {
-					$values[ $key ] = $order->get_meta( $key, true, 'edit' );
-				}
+		foreach ( $keys as $key ) {
+			if ( $order->meta_exists( $key ) ) {
+				$values[ $key ] = $order->get_meta( $key, true, 'edit' );
 			}
 		}
 
