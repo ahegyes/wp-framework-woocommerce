@@ -103,7 +103,7 @@ final class ProductDataTab {
 			'label'    => $tab['label'],
 			'target'   => "{$this->id}_product_data",
 			'class'    => $tab['class'] ?? array(),
-			'priority' => $tab['priority'] ?? 65,
+			'priority' => $tab['priority'] ?? 65, // Between WooCommerce's variations tab at 60 and its advanced tab at 70.
 		);
 
 		return $tabs;
@@ -128,7 +128,7 @@ final class ProductDataTab {
 		foreach ( $this->get_groups( $tab, $product ) as $group ) {
 			echo '<div class="' . esc_attr( \implode( ' ', \array_merge( array( 'options_group' ), $group['class'] ?? array() ) ) ) . '">';
 			foreach ( $group['fields'] as $field ) {
-				self::render_field( $field, $product );
+				self::print_row( $field, $product );
 			}
 			echo '</div>';
 		}
@@ -242,7 +242,7 @@ final class ProductDataTab {
 	 *
 	 * @return  void
 	 */
-	protected static function render_field( array $field, \WC_Product $product ): void {
+	protected static function print_row( array $field, \WC_Product $product ): void {
 		if ( ! isset( $field['id'] ) ) {
 			return;
 		}
