@@ -20,6 +20,8 @@ interface SectionFieldsDefinitionInterface {
 	/**
 	 * Returns the fields of the section, which must not throw.
 	 *
+	 * A field's render callable takes effect only on a type WooCommerce does not draw, because WooCommerce draws its own types without firing the hook that prints it.
+	 *
 	 * @since   2.0.0
 	 * @version 2.0.0
 	 *
