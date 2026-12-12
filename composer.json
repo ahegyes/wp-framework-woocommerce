@@ -17,7 +17,7 @@
 		"branch-alias": {
 			"dev-trunk": "2.x-dev"
 		},
-		"requires-wp": "7.1",
+		"requires-wp": "7.2",
 		"requires-wc": "11.3",
 		"requires-plugins": [
 			"woocommerce"
