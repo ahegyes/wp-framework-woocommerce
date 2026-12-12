@@ -3,6 +3,7 @@
 namespace DeepWebSolutions\Framework\WooCommerce\ProductData;
 
 use DeepWebSolutions\Framework\Core\PluginIdentity;
+use DeepWebSolutions\Framework\Core\Storage\StoredData;
 use DeepWebSolutions\Framework\Settings\Forms;
 use DeepWebSolutions\Framework\Shared\Exception\InvalidArgumentException;
 
@@ -142,6 +143,8 @@ final class ProductDataTab {
 	 *
 	 * @param   \WC_Product $product The product being saved.
 	 *
+	 * @throws  InvalidArgumentException Thrown when the value a field's validate returns holds anything but scalars, null and arrays, before any value is set.
+	 *
 	 * @return  void
 	 */
 	public function save_fields( \WC_Product $product ): void {
@@ -168,6 +171,7 @@ final class ProductDataTab {
 		}
 
 		$result = Forms::sanitize_fields( \array_values( $fields ), $submitted );
+		StoredData::check_values( $result['values'] );
 		foreach ( $result['values'] as $id => $value ) {
 			$product->update_meta_data( self::get_key( $fields[ $id ] ), $value ); // @phpstan-ignore argument.type (WooCommerce stores any value its data store can serialize, though its docblock lists only strings and arrays.)
 		}

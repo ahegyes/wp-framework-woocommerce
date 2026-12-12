@@ -136,6 +136,8 @@ final class Fields {
 	 * @param   mixed $option The option's setting.
 	 * @param   mixed $raw    The unslashed submission, which over REST is WooCommerce's normalized value and is null when the form posted nothing for the field.
 	 *
+	 * @throws  InvalidArgumentException Thrown when the value validate returns holds anything but scalars, null and arrays, before it is stored.
+	 *
 	 * @return  mixed
 	 */
 	public function sanitize_option( mixed $value, mixed $option, mixed $raw ): mixed {
@@ -156,6 +158,7 @@ final class Fields {
 
 		$id     = $field['id'] ?? '';
 		$result = Forms::sanitize_fields( array( $field ), \is_null( $raw ) ? array() : array( $id => $raw ) );
+		StoredData::check_values( $result['values'] );
 		if ( isset( $result['errors'][ $id ] ) ) {
 			// The message is plain text, because WooCommerce escapes its settings errors when it prints them.
 			\WC_Admin_Settings::add_error( Forms::get_rejection_message( Forms::get_title( $field ), $result['errors'][ $id ] ) );
